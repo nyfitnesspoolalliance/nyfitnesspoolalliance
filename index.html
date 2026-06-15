@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NY Fitness Pool Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-deep:   #0A3D5C;
+    --blue-mid:    #1A6A96;
+    --blue-cta:    #1A8FBF;
+    --blue-tile:   #E2EEF5;
+    --blue-lane:   #B8D6E8;
+    --bg:          #F7F9FB;
+    --text:        #0A3D5C;
+    --text-muted:  #4A6070;
+    --white:       #FFFFFF;
+    --border:      #D0E3EE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── Lane divider ── */
+  .lane-divider {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 0 1.5rem;
+  }
+  .lane-divider::before,
+  .lane-divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--blue-lane);
+  }
+  .lane-marker {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px;
+  }
+  .lane-marker span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--blue-lane);
+  }
+
+  /* ── Nav ── */
+  nav {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--blue-deep);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--blue-cta); }
+
+  /* ── Hero ── */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-cta);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--blue-deep);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue-cta);
+  }
+  .hero-lead {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--blue-cta);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-mid); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--blue-deep);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    border: 1.5px solid var(--blue-lane);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--blue-cta); color: var(--blue-cta); }
+
+  /* ── Sections ── */
+  section { padding: 4rem 1.5rem; }
+  .inner { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue-cta);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.01em;
+  }
+  h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+  p { color: var(--text-muted); margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── The rule section ── */
+  .rule-section { background: var(--white); }
+  .rule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .rule-callout {
+    background: var(--blue-tile);
+    border-left: 4px solid var(--blue-cta);
+    padding: 1.5rem 1.75rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .rule-callout code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--blue-cta);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .rule-callout p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .trigger-list {
+    list-style: none;
+    margin-top: 1.25rem;
+  }
+  .trigger-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+  .trigger-list li::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 50%;
+    background: var(--blue-cta);
+    margin-top: 2px;
+  }
+
+  /* ── Stats strip ── */
+  .stats-strip {
+    background: var(--blue-deep);
+    padding: 3rem 1.5rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-num em {
+    font-style: normal;
+    color: var(--blue-cta);
+  }
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--blue-lane);
+    line-height: 1.5;
+  }
+
+  /* ── The fix ── */
+  .fix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .fix-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+  }
+  .fix-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .fix-card p { font-size: 0.9rem; }
+
+  /* ── Who it helps ── */
+  .helps-section { background: var(--white); }
+  .helps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .helps-item {
+    background: var(--blue-tile);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--blue-deep);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ── CTA blocks ── */
+  .cta-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .cta-card {
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .cta-card.operators {
+    background: var(--blue-deep);
+    color: var(--white);
+  }
+  .cta-card.members {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+  }
+  .cta-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: inherit;
+  }
+  .cta-card.operators h3 { color: var(--white); }
+  .cta-card.operators p { color: var(--blue-lane); }
+  .cta-card .btn-primary { margin-top: 1.25rem; display: inline-block; }
+  .cta-card .btn-secondary { margin-top: 1.25rem; display: inline-block; }
+  .cta-card.operators .btn-primary {
+    background: var(--blue-cta);
+  }
+
+  /* ── Timeline ── */
+  .timeline { margin-top: 2.5rem; }
+  .tl-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+  .tl-marker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-cta);
+    background: var(--blue-tile);
+    border: 1.5px solid var(--blue-lane);
+    border-radius: 3px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    margin-top: 2px;
+    min-width: 90px;
+    text-align: center;
+  }
+  .tl-content h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+  .tl-content p { font-size: 0.9rem; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--blue-deep);
+    color: var(--blue-lane);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+  footer a { color: var(--blue-cta); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .rule-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cta-split { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">NY Fitness Pool Alliance</a>
+  <ul class="nav-links">
+    <li><a href="#the-rule">The Rule</a></li>
+    <li><a href="#the-fix">The Fix</a></li>
+    <li><a href="#get-involved">Get Involved</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <p class="hero-eyebrow">New York State — Constituent-led regulatory campaign</p>
+  <h1>Your gym pool<br>is closing.<br><em>It doesn't have to.</em></h1>
+  <p class="hero-lead">A single New York DOH regulation requires a certified lifeguard at every adult lap pool in the state — the same standard as a waterpark. The lifeguard shortage has made this impossible to ignore. We're working to fix it.</p>
+  <div class="hero-actions">
+    <a href="https://forms.gle/jaRyHABfGgFH2E6QA" class="btn-primary">Register your facility</a>
+    <a href="https://www.change.org/p/stop-new-york-from-closing-gym-pools-due-to-outdated-rule" class="btn-secondary">Sign the petition</a>
+  </div>
+</div>
+
+<!-- Lane divider -->
+<div class="lane-divider">
+  <div class="lane-marker"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- The Rule -->
+<section class="rule-section" id="the-rule">
+  <div class="inner">
+    <p class="section-label">The problem</p>
+    <h2>One rule. Every pool.</h2>
+    <div class="rule-grid">
+      <div>
+        <p>Under New York's State Sanitary Code, a certified lifeguard must be on the pool deck at all times at any swimming pool that meets either of these conditions:</p>
+        <ul class="trigger-list">
+          <li>Surface area exceeds 2,000 square feet</li>
+          <li>Water depth reaches five feet or greater</li>
+        </ul>
+        <p style="margin-top: 1.25rem;">A standard four-lane lap pool — the kind in nearly every fitness facility — meets both thresholds. That means your adult lap pool is governed by the same rule as a wave pool or children's splash park.</p>
+        <p>The same regulation already gives campgrounds, temporary residences, and condominium pools a lower-supervision option. Adult fitness facilities were never included.</p>
+      </div>
+      <div>
+        <div class="rule-callout">
+          <code>10 NYCRR § 6-1.23(a)(2)(i)</code>
+          <p>Supervision Level IIa or IIb — a certified poolside lifeguard — is required whenever water depth reaches five feet or greater, OR the pool surface area exceeds 2,000 square feet.</p>
+          <p style="margin-top: 0.75rem;">The no-lifeguard option (Supervision Level IV) is available only when a pool is <em>both</em> under 2,000 sq ft <em>and</em> shallower than five feet. A standard lap pool meets neither condition.</p>
+        </div>
+        <p style="margin-top: 1.25rem; font-size: 0.9rem;">This is a DOH regulation — not a law any legislator voted on. It was last updated in 2011 and can be changed through DOH rulemaking without requiring a bill to pass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lane divider -->
+<div class="lane-divider">
+  <div class="lane-marker"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- Stats -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">2<em>,</em>000<em>+</em></div>
+      <div class="stat-label">Square feet — the threshold that triggers the lifeguard mandate at any pool</div>
+    </div>
+    <div>
+      <div class="stat-num"><em>$</em>150<em>M</em></div>
+      <div class="stat-label">NY SWIMS funding the Governor committed to address the statewide lifeguard shortage</div>
+    </div>
+    <div>
+      <div class="stat-num">2011</div>
+      <div class="stat-label">Last year the regulation was updated — before the shortage became structural</div>
+    </div>
+  </div>
+</div>
+
+<!-- The Fix -->
+<section id="the-fix">
+  <div class="inner">
+    <p class="section-label">The solution</p>
+    <h2>A narrow fix that already exists — we just need it extended.</h2>
+    <p>We're asking the NYS Department of Health and the Public Health and Health Planning Council to add an adult-only fitness facility pool category eligible for the existing Supervision Level IV standard. The proposed criteria are conservative and specific:</p>
+    <div class="fix-grid">
+      <div class="fix-card">
+        <h3>Adult-only access</h3>
+        <p>Membership and access restricted to adults 18 and over at all times.</p>
+      </div>
+      <div class="fix-card">
+        <h3>Depth limit</h3>
+        <p>Maximum pool depth of six feet. No diving boards, water slides, or aquatic amusements.</p>
+      </div>
+      <div class="fix-card">
+        <h3>On-premises response</h3>
+        <p>At least one CPR/first aid-trained staff member on premises, reachable to the pool deck within 60 seconds.</p>
+      </div>
+      <div class="fix-card">
+        <h3>Full Level IV compliance</h3>
+        <p>All existing safety requirements: signage, lifesaving equipment, written safety plan, daily inspections.</p>
+      </div>
+      <div class="fix-card">
+        <h3>Minor guest policy</h3>
+        <p>Any guest minor accompanied by a parent or guardian at all times while at the facility.</p>
+      </div>
+      <div class="fix-card">
+        <h3>No change to liability</h3>
+        <p>This does not eliminate operator responsibility. It applies existing safety principles to a category the rule overlooked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lane divider -->
+<div class="lane-divider">
+  <div class="lane-marker"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- Who it helps -->
+<section class="helps-section">
+  <div class="inner">
+    <p class="section-label">Who this affects</p>
+    <h2>The people showing up to a locked gate.</h2>
+    <p>This isn't about convenience. For many members, the pool is the only option.</p>
+    <div class="helps-grid">
+      <div class="helps-item">Adults in post-surgical aquatic rehabilitation</div>
+      <div class="helps-item">Seniors for whom land-based exercise is painful or impossible</div>
+      <div class="helps-item">People managing arthritis, MS, fibromyalgia, and chronic conditions</div>
+      <div class="helps-item">Veterans referred to aquatic therapy through the VA</div>
+      <div class="helps-item">Pregnant women using water exercise for prenatal fitness</div>
+      <div class="helps-item">Lap swimmers who paid for a service they can't use</div>
+    </div>
+  </div>
+</section>
+
+<!-- Lane divider -->
+<div class="lane-divider">
+  <div class="lane-marker"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- Timeline -->
+<section>
+  <div class="inner">
+    <p class="section-label">The plan</p>
+    <h2>How we get this changed.</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-marker">Now</div>
+        <div class="tl-content">
+          <h3>Build the statewide evidence record</h3>
+          <p>Operators register support and provide closure data. Members sign the petition and share personal impact. This documentation is what legislators and DOH need to see before acting.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker">4–6 weeks</div>
+        <div class="tl-content">
+          <h3>Submit a formal petition for rulemaking to NYSDOH</h3>
+          <p>A documented package — closure data, member testimony, operator support, FOIL-obtained incident records — goes to the Bureau of Community Environmental Health with a formal request to open rulemaking on Subpart 6-1.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker">6–8 weeks</div>
+        <div class="tl-content">
+          <h3>Legislative offices formally direct DOH to review</h3>
+          <p>We're already engaged with Senator Samra Brouk (SD-55) and Assemblymember Jen Lunsford (AD-135). A formal legislative letter to the DOH Commissioner is the pressure that converts internal review into action.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker">3–6 months</div>
+        <div class="tl-content">
+          <h3>Public comment period</h3>
+          <p>If DOH opens rulemaking, there will be a public comment period. We'll send every registered operator a simple template and instructions. This is the moment the coalition speaks with one voice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lane divider -->
+<div class="lane-divider">
+  <div class="lane-marker"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- Get involved -->
+<section id="get-involved">
+  <div class="inner">
+    <p class="section-label">Get involved</p>
+    <h2>Two ways to help.</h2>
+    <div class="cta-split">
+      <div class="cta-card operators">
+        <h3>For gym &amp; fitness operators</h3>
+        <p>Register your facility's support. Right now we only need to know you're experiencing this problem and want to be kept in the loop. A closure log and, later, a brief public comment are all we'll ask.</p>
+        <a href="https://forms.gle/jaRyHABfGgFH2E6QA" class="btn-primary">Register your facility</a>
+      </div>
+      <div class="cta-card members">
+        <h3>For gym members &amp; the public</h3>
+        <p>Sign the petition and share it with anyone who has ever shown up to a closed pool. Every signature is evidence of constituent demand that legislators and DOH can see.</p>
+        <a href="https://www.change.org/p/stop-new-york-from-closing-gym-pools-due-to-outdated-rule" class="btn-secondary">Sign the petition</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <strong>NY Fitness Pool Alliance</strong>
+  A constituent-led effort to update 10 NYCRR § 6-1.23<br>
+  Contact: <a href="mailto:nyfitnesspoolalliance@gmail.com">nyfitnesspoolalliance@gmail.com</a><br><br>
+  Initiated by private citizens of New York · Not affiliated with any gym chain or trade association
+</footer>
+
+</body>
+</html>
